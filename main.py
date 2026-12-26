@@ -1,19 +1,26 @@
 """One-line recipe for the perfect bowl of ramen; writes entry.txt."""
+
 import os
 
-LINE = "Simmer 1L water with ginger, garlic and a spoon of miso 10 min, cook fresh noodles 2 min, season with soy and sesame oil, top with egg, scallions and chili crisp — warm the bowl first."
+TEXT = (
+    "Warm the bowl, simmer 1L water 10 minutes with ginger, garlic, miso and soy, "
+    "cook fresh noodles 2 minutes separately, combine with sesame oil, jammy egg, "
+    "scallions and a spoon of chili crisp."
+)
 
-def main():
+
+def main() -> None:
     try:
         os.makedirs("/output", exist_ok=True)
-        path = "/output/entry.txt"
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(LINE)
+        target = "/output/entry.txt"
+        with open(target, "w", encoding="utf-8") as handle:
+            handle.write(TEXT)
     except OSError:
         os.makedirs("output", exist_ok=True)
-        with open(os.path.join("output", "entry.txt"), "w", encoding="utf-8") as f:
-            f.write(LINE)
-    print(len(LINE))
+        with open(os.path.join("output", "entry.txt"), "w", encoding="utf-8") as handle:
+            handle.write(TEXT)
+    print(len(TEXT))
+
 
 if __name__ == "__main__":
     main()
